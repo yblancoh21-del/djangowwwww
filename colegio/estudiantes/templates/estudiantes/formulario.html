@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Estudiante</title>
+    <style>
+        /* Esto cumple el requisito de "mensajes en rojo" */
+        .errorlist {
+            color: red;
+            font-weight: bold;
+            list-style-type: none;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Formulario de Registro de Estudiante</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div>
+                <p>
+                    {{ field.label_tag }}<br>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <ul classclass="errorlist">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                        </ul>
+                    {% endif %}
+                </p>
+            </div>
+        {% endfor %}
+
+        <button type="submit">Registrar</button>
+    </form>
+</body>
+</html>
